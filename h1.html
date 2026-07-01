@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avva Baby Care • Where Little Dreams Bloom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --pink: #f8a5c2;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .display-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(45deg, rgba(251, 207, 232, 0.85), rgba(165, 243, 252, 0.75)),
+                        url('https://picsum.photos/id/1015/2000/1200') center/cover;
+            background-attachment: fixed;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 10px 30px -15px rgb(0 0 0 / 0.1);
+        }
+
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-20px) scale(1.03) rotate(1deg);
+        }
+
+        .magnetic {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #f8a5c2, #67e8f9);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+
+        .parallax-layer {
+            transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .floating-element {
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-35px) rotate(8deg); }
+        }
+
+        .glow {
+            box-shadow: 0 0 35px -5px rgb(248 165 194);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #f8a5c2, #22d3ee);
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="tail-container bg-[#fff9f5] text-gray-800 overflow-x-hidden">
+    <!-- Progress Bar -->
+    <div id="progress-bar" class="scroll-progress w-0"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="bg-white border-b border-transparent sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between py-6">
+                <!-- Logo -->
+                <div onclick="window.scrollTo({top:0,behavior:'smooth'})" 
+                     class="flex items-center gap-x-3 cursor-pointer group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-pink-400 via-purple-400 to-cyan-400 rounded-3xl flex items-center justify-center text-4xl shadow-xl group-active:scale-90 transition-transform">🦋</div>
+                    <div class="display-font text-4xl font-bold tracking-tighter bg-gradient-to-r from-pink-500 to-cyan-400 bg-clip-text text-transparent">avva</div>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#" onclick="navigateTo('hero')" class="nav-item hover:text-pink-500 transition-colors">Home</a>
+                    <a href="#" onclick="navigateTo('shop')" class="nav-item hover:text-pink-500 transition-colors">Shop</a>
+                    <a href="#" onclick="navigateTo('trending')" class="nav-item hover:text-pink-500 transition-colors">New</a>
+                    <a href="#" onclick="navigateTo('stories')" class="nav-item hover:text-pink-500 transition-colors">Stories</a>
+                </div>
+
+                <div class="flex items-center gap-x-8">
+                    <div class="relative hidden md:block">
+                        <input id="search" 
+                               onkeyup="if(event.key==='Enter') handleSearch(this.value)"
+                               type="text" 
+                               class="bg-white border border-gray-100 focus:border-pink-300 w-80 pl-12 py-4 rounded-3xl text-sm focus:outline-none transition-all shadow-inner"
+                               placeholder="Search magical products...">
+                        <i class="fa-solid fa-magnifying-glass absolute left-5 top-4 text-pink-300"></i>
+                    </div>
+
+                    <button onclick="toggleCart()" class="relative group">
+                        <i class="fa-solid fa-bag-shopping text-2xl group-hover:scale-110 transition-transform"></i>
+                        <span id="cart-count" 
+                              class="absolute -top-2 -right-2 bg-gradient-to-br from-pink-500 to-rose-500 text-white text-[10px] font-bold h-5 w-5 flex items-center justify-center rounded-full">0</span>
+                    </button>
+
+                    <button onclick="toggleWishlist()" 
+                            class="text-2xl hover:scale-110 transition-transform">
+                        ♡
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(at_center,#ffffff22_10%,transparent)]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 pt-20 relative z-10">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-6 py-3 bg-white/70 rounded-3xl text-sm font-medium mb-6 backdrop-blur-md">
+                        ✨ NEW: Spring 2026 Collection
+                    </div>
+                    
+                    <h1 class="display-font text-7xl md:text-8xl leading-none font-bold text-gray-900 tracking-tighter">
+                        Every little<br>smile begins here
+                    </h1>
+                    
+                    <p class="mt-8 max-w-lg text-xl text-gray-600">
+                        Thoughtfully curated baby &amp; kids essentials. 
+                        Designed with love, crafted for joy.
+                    </p>
+                    
+                    <div class="flex gap-4 mt-12">
+                        <button onclick="navigateTo('trending')" 
+                                class="px-10 py-7 bg-gradient-to-r from-pink-400 to-rose-400 text-white rounded-3xl font-semibold text-lg flex items-center gap-x-4 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-pink-200">
+                            Shop the Collection
+                            <span class="text-2xl">→</span>
+                        </button>
+                        
+                        <button onclick="watchVideo()" 
+                                class="px-8 py-7 border-2 border-gray-300 hover:border-pink-300 rounded-3xl font-medium flex items-center gap-x-3 transition-all">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Watch Story</span>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-16 flex items-center gap-x-10">
+                        <div class="flex -space-x-4">
+                            <div class="w-9 h-9 bg-white border-2 border-white rounded-2xl overflow-hidden"><img src="https://picsum.photos/id/64/64/64" class="object-cover"></div>
+                            <div class="w-9 h-9 bg-white border-2 border-white rounded-2xl overflow-hidden"><img src="https://picsum.photos/id/201/64/64" class="object-cover"></div>
+                        </div>
+                        <div class="text-sm">
+                            <div class="font-semibold">Loved by 12,459+ parents</div>
+                            <div class="text-emerald-500 flex items-center gap-x-1">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating hero elements -->
+                <div class="md:col-span-5 relative hidden md:block">
+                    <div class="absolute -right-6 top-12 w-72 bg-white rounded-3xl p-4 shadow-2xl floating-element" style="animation-delay: 0s">
+                        <img src="https://picsum.photos/id/1015/600/420" class="rounded-3xl" alt="">
+                        <div class="mt-4 text-center">
+                            <div class="font-medium">Pastel Rainbow Dress</div>
+                            <div class="text-pink-500">₹1,299</div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -left-8 bottom-20 w-60 bg-white rounded-3xl p-4 shadow-2xl floating-element" style="animation-delay: 2.8s; transform: rotate(-8deg)">
+                        <img src="https://picsum.photos/id/251/500/380" class="rounded-3xl" alt="">
+                        <div class="px-3 py-4 flex justify-between">
+                            <div>
+                                <div class="text-sm font-medium">Teddy Bear Set</div>
+                                <div class="text-amber-500 text-xs">Best Seller</div>
+                            </div>
+                            <button onclick="addToCart(5)" class="text-3xl">🛍️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll prompt -->
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center text-xs tracking-[3px] text-white/70">
+            <div class="w-px h-12 bg-gradient-to-b from-transparent via-white/60 to-transparent mb-3"></div>
+            SCROLL TO DISCOVER
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="shop" class="py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="px-8 py-2.5 bg-pink-100 text-pink-600 rounded-3xl text-sm font-semibold">CATEGORIES</span>
+                <h2 class="display-font text-6xl mt-4">Find your perfect match</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6" id="category-grid">
+                <!-- JS populated -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TRENDING -->
+    <section id="trending" class="py-24 bg-gradient-to-b from-white to-[#fff9f5]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <span class="uppercase text-xs tracking-widest font-medium text-pink-500">Just landed</span>
+                    <h2 class="display-font text-6xl">Trending Now</h2>
+                </div>
+                <button onclick="navigateTo('trending')" 
+                        class="flex items-center gap-x-3 group text-pink-500">
+                    <span class="font-medium">Explore all</span>
+                    <span class="block w-8 h-px bg-pink-400 group-hover:w-12 transition-all"></span>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12" id="trending-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL BANNER -->
+    <div class="h-96 bg-black relative overflow-hidden flex items-center">
+        <div class="absolute inset-0 bg-[url('https://picsum.photos/id/1016/2000/800')] bg-cover opacity-40"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-white">
+            <div class="max-w-md">
+                <div class="text-pink-300 text-sm font-medium mb-4 tracking-widest">SUMMER FLASH SALE</div>
+                <h2 class="display-font text-6xl leading-none">40% OFF<br>first order</h2>
+                <p class="mt-6 opacity-80">Use code <span class="font-mono bg-white/20 px-4 py-1 rounded-2xl">AVVA40</span></p>
+                <button onclick="addPromo()" 
+                        class="mt-8 px-14 py-6 border-2 border-white hover:bg-white hover:text-black transition-all rounded-3xl font-semibold">SHOP NOW</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS + GALLERY -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-5 gap-8">
+            <!-- Testimonials -->
+            <div class="md:col-span-2 space-y-8">
+                <div class="glass p-8 rounded-3xl">
+                    <p class="italic">"The attention to detail is incredible. My baby looks adorable in everything from Avva."</p>
+                    <div class="mt-8 flex items-center gap-x-4">
+                        <img src="https://picsum.photos/id/64/64/64" class="w-12 h-12 rounded-2xl object-cover">
+                        <div>
+                            <div class="font-semibold">Meera Kapoor</div>
+                            <div class="text-xs text-gray-400">Hyderabad</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gallery -->
+            <div class="md:col-span-3 grid grid-cols-2 gap-4">
+                <img onclick="enlargeImage(this)" src="https://picsum.photos/id/201/800/800" class="aspect-square object-cover rounded-3xl cursor-zoom-in hover:scale-[1.03] transition-transform">
+                <img onclick="enlargeImage(this)" src="https://picsum.photos/id/251/800/800" class="aspect-square object-cover rounded-3xl cursor-zoom-in hover:scale-[1.03] transition-transform mt-12">
+                <img onclick="enlargeImage(this)" src="https://picsum.photos/id/316/800/800" class="aspect-square object-cover rounded-3xl cursor-zoom-in hover:scale-[1.03] transition-transform">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-950 text-gray-300 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-12">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-x-4 text-white mb-6">
+                        <span class="text-5xl">🦋</span>
+                        <span class="display-font text-5xl font-bold tracking-tighter">avva</span>
+                    </div>
+                    <p class="max-w-xs">Creating moments of joy for families across India since 2024.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="font-medium text-white mb-4">Shop</div>
+                    <div class="cursor-pointer hover:text-white">Clothing</div>
+                    <div class="cursor-pointer hover:text-white">Toys</div>
+                    <div class="cursor-pointer hover:text-white">Accessories</div>
+                </div>
+                <div class="space-y-3">
+                    <div class="font-medium text-white mb-4">Company</div>
+                    <div class="cursor-pointer hover:text-white">Our Story</div>
+                    <div class="cursor-pointer hover:text-white">Sustainability</div>
+                    <div class="cursor-pointer hover:text-white">Careers</div>
+                </div>
+                <div>
+                    <div class="font-medium text-white mb-6">Connect</div>
+                    <div class="flex gap-x-6 text-3xl">
+                        <i onclick="window.open('https://instagram.com','_blank')" class="fa-brands fa-instagram hover:text-pink-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center text-xs opacity-30 mt-20">
+                © 2026 Avva Baby Care • Premium Demo Experience
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART DRAWER -->
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl translate-x-full transition-transform duration-500 z-[9999] overflow-auto">
+        <div class="p-8">
+            <div class="flex justify-between items-center">
+                <h2 class="text-3xl font-semibold">Your Bag</h2>
+                <button onclick="toggleCart()" class="text-4xl">✕</button>
+            </div>
+            
+            <div id="drawer-cart-items" class="mt-12 space-y-10"></div>
+            
+            <div class="mt-auto pt-8 border-t">
+                <div class="flex justify-between text-xl">
+                    <span>Total</span>
+                    <span id="drawer-total" class="font-semibold">₹0</span>
+                </div>
+                <button onclick="completePurchase()" 
+                        class="mt-8 w-full py-8 bg-black text-white rounded-3xl text-lg">Checkout Securely</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind ready
+        let cart = []
+        
+        const products = [
+            {id:1, name:"Cloud Soft Romper", price:1299, img:"https://picsum.photos/id/201/600/600"},
+            {id:2, name:"Woodland Adventure Set", price:2199, img:"https://picsum.photos/id/251/600/600"},
+            {id:3, name:"Rainbow Sneakers", price:1499, img:"https://picsum.photos/id/29/600/600"},
+            {id:4, name:"Magic Star Watch", price:899, img:"https://picsum.photos/id/316/600/600"},
+        ]
+        
+        function populateCategories() {
+            const cats = [
+                {emoji:"👗", label:"Dresses"},
+                {emoji:"🧸", label:"Toys"},
+                {emoji:"👟", label:"Shoes"},
+                {emoji:"🎒", label:"Bags"}
+            ]
+            
+            let html = ''
+            cats.forEach(cat => {
+                html += `
+                <div onclick="selectCategory('${cat.label}')" 
+                     class="group bg-white border border-transparent hover:border-pink-200 rounded-3xl p-10 text-center cursor-pointer transition-all hover:shadow-xl">
+                    <div class="text-7xl mb-6 transition-transform group-active:scale-125">${cat.emoji}</div>
+                    <div class="font-semibold text-2xl">${cat.label}</div>
+                </div>`
+            })
+            document.getElementById("category-grid").innerHTML = html
+        }
+        
+        function populateTrending() {
+            let html = ''
+            products.forEach(p => {
+                html += `
+                <div onclick="quickAdd(${p.id})" class="product-card bg-white rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="relative">
+                        <img src="${p.img}" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-6 left-6 bg-white/90 text-xs font-bold px-5 py-2 rounded-3xl">NEW</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="font-medium">${p.name}</div>
+                        <div class="text-pink-500 mt-1">₹${p.price}</div>
+                    </div>
+                </div>`
+            })
+            document.getElementById("trending-grid").innerHTML = html
+        }
+        
+        function addToCart(id) {
+            const product = products.find(p => p.id === id)
+            if (!product) return
+            cart.push({...product})
+            updateCart()
+            showToast(`Added ${product.name}`)
+        }
+        
+        function quickAdd(id) {
+            addToCart(id)
+        }
+        
+        function updateCart() {
+            document.getElementById("cart-count").textContent = cart.length
+        }
+        
+        function toggleCart() {
+            const drawer = document.getElementById("cart-drawer")
+            drawer.classList.toggle("translate-x-full")
+            
+            if (!drawer.classList.contains("translate-x-full")) {
+                renderDrawerCart()
+            }
+        }
+        
+        function renderDrawerCart() {
+            let html = ''
+            let total = 0
+            cart.forEach((item, i) => {
+                total += item.price
+                html += `
+                <div class="flex gap-4">
+                    <img src="${item.img}" class="w-20 h-20 object-cover rounded-2xl">
+                    <div class="flex-1">
+                        <div>${item.name}</div>
+                        <div class="text-pink-400">₹${item.price}</div>
+                    </div>
+                    <button onclick="removeItem(${i});event.stopImmediatePropagation()" class="text-red-300">×</button>
+                </div>`
+            })
+            document.getElementById("drawer-cart-items").innerHTML = html || `<p class="opacity-40">Cart is empty</p>`
+            document.getElementById("drawer-total").textContent = `₹${total}`
+        }
+        
+        function removeItem(i) {
+            cart.splice(i, 1)
+            updateCart()
+            renderDrawerCart()
+        }
+        
+        function completePurchase() {
+            if (cart.length === 0) return
+            alert("🎉 Thank you for shopping at Avva Baby Care!\n\nThis is a stunning premium demo. The real website would process your order here.")
+            cart = []
+            updateCart()
+            toggleCart()
+        }
+        
+        function showToast(msg) {
+            const t = document.createElement("div")
+            t.style.cssText = `position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#f8a5c2; color:#831843; padding:18px 32px; border-radius:9999px; z-index:99999; white-space:nowrap; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25)`
+            t.textContent = msg
+            document.body.appendChild(t)
+            setTimeout(() => t.remove(), 2200)
+        }
+        
+        function navigateTo(section) {
+            const el = document.getElementById(section)
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth" })
+            } else {
+                window.scrollTo({top: 800, behavior:"smooth"})
+            }
+        }
+        
+        function selectCategory(cat) {
+            showToast(`Showing ${cat} collection...`)
+            navigateTo("trending")
+        }
+        
+        function handleSearch(val) {
+            if (val.trim()) {
+                showToast(`Results for "${val}"`)
+                navigateTo("trending")
+            }
+        }
+        
+        function watchVideo() {
+            alert("🎥 In a full build this would open a beautiful brand video.\n\n'Little moments, endless love' – Avva Baby Care")
+        }
+        
+        function enlargeImage(img) {
+            const modal = document.createElement("div")
+            modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99999;display:flex;align-items:center;justify-content:center;"
+            modal.innerHTML = `<img src="${img.src}" class="max-h-[90vh] max-w-[90vw] rounded-3xl">`
+            modal.onclick = () => modal.remove()
+            document.body.appendChild(modal)
+        }
+        
+        function addPromo() {
+            showToast("Promo code AVVA40 applied!")
+        }
+        
+        function toggleWishlist() {
+            showToast("Added to Wishlist 💖")
+        }
+        
+        // Progress bar
+        function initProgress() {
+            const progress = document.getElementById("progress-bar")
+            window.addEventListener("scroll", () => {
+                const scrollTop = window.scrollY
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
+                const scrollPercent = (scrollTop / docHeight) * 100
+                progress.style.width = `${scrollPercent}%`
+            })
+        }
+        
+        // Navbar scroll effect
+        function initNavbar() {
+            const nav = document.getElementById("navbar")
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 80) {
+                    nav.classList.add("nav-scrolled")
+                } else {
+                    nav.classList.remove("nav-scrolled")
+                }
+            })
+        }
+        
+        // Initialize
+        window.onload = function() {
+            populateCategories()
+            populateTrending()
+            initProgress()
+            initNavbar()
+            
+            // Demo add item
+            setTimeout(() => {
+                cart.push(products[0])
+                updateCart()
+            }, 1400)
+            
+            console.log("%cAvva Baby Care - Premium Interactive Demo Loaded ✨", "color:#f472b6;font-family:monospace;font-size:14px")
+        }
+    </script>
+</body>
+</html>
